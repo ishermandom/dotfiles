@@ -25,7 +25,10 @@ The rules below override the global CLAUDE.md and the rules files, such as
 - **When a branch is ready for the user's review**: if it doesn't have its own
   worktree already, give the user the command below to run from their own
   terminal, since running it through `!` in a session failed. The user then
-  opens the worktree in Zed with `wt <branch>`.
+  opens the worktree in Zed with `wt <worktree>`, naming the worktree's folder
+  under `.claude/worktrees/` rather than its branch. The two differ for a
+  worktree that `EnterWorktree` made: its branch `worktree-<name>` lives in the
+  folder `<name>`.
 
   ```bash
   git -C /Users/Shared/code/acrostic-club worktree add \
