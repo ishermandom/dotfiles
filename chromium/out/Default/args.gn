@@ -1,0 +1,20 @@
+# Fast local build, per docs/mac_build_instructions.md #faster-builds.
+
+# Release build: links much faster than debug. Debug checks (DCHECKs) stay on,
+# since every non-official build enables them by default.
+is_debug = false
+
+# Many small dylibs instead of one large binary: much faster incremental
+# builds, at the cost of a binary that launches more slowly. Release builds
+# turn this off by default, so it must be set explicitly.
+is_component_build = true
+
+# Minimal symbols: source file and line, including for inlined functions, at
+# every stack frame and breakpoint, but no variable values. Level 0 builds and
+# links faster and still names functions, but loses file, line, and inlined
+# frames; level 2 adds variable values at a much larger build cost.
+symbol_level = 1
+
+# Apple's linker (ld-prime) instead of LLVM's LLD: faster links, supported for
+# native arm64 builds like this one.
+use_lld = false

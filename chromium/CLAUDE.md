@@ -1,5 +1,9 @@
 # Chromium checkout
 
+If `src/` is missing, it was probably deleted to free disk space. Running
+`/Users/Shared/code/dotfiles/chromium/restore_checkout.sh` brings it back, but
+takes hours: read `building.md` beside that script first.
+
 Notes for this checkout are linked into `src/`:
 
 - **Before building**: read `src/building.md`.

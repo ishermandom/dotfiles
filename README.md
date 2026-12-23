@@ -12,9 +12,9 @@ This repo manages system configuration via symlinks, managed using GNU Stow.
   the link
 - `acrostic-club-git-hooks/` — git hooks for the acrostic-club checkout, linked
   into its `.git/hooks`
-- `chromium/` — the Chromium checkout's task list, linked into the checkout as
-  `src/tasks.md`; the checkout's `.git/info/exclude` lists `/tasks.md`, so git
-  ignores the link
+- `chromium/` — notes, build settings, and scripts for the Chromium checkout,
+  linked into its `src/`; after `src/` has been deleted to free disk space,
+  running `chromium/restore_checkout.sh` from this repo brings it back
 - `claude/` — Claude Code global config (settings, rules, skills, hooks,
   scripts, docs)
 - `claude-md/` — CLAUDE.md, packaged on its own (`install.sh` says why)
