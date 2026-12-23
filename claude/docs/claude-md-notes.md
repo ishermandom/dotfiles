@@ -227,6 +227,52 @@ What made this worth a rule is that severity is the intuitive test and the wrong
 one: a worse failure pulls harder toward spelling the command out, which is
 exactly backwards when Claude would never have reached for it.
 
+## A newcomer's questions before review (CLAUDE.md #fresh-reader)
+
+The grounding case: the user's review of one commit raised eleven findings, and
+nine were questions a newcomer would ask, such as "What is a share?" and
+"Targets for what?". Claude had already reviewed that commit inline and missed
+all nine. On a later commit, a fresh subagent raised thirteen questions before
+the user's review, and about ten of them led to changes.
+
+Asking for questions rather than rewrites comes from an earlier attempt: a fresh
+subagent asked to proofread reinforced a coined term instead of questioning it.
+Having the subagent say how it checked each suspicion shows Claude which claims
+still need checking: Claude once acted on a subagent's wrong claim about a data
+file, and only a later subagent caught the mistake.
+
+`/proofread` also has a fresh subagent look for what stumps a first-time reader,
+but tells it to read the surrounding files, and asks for edits. The
+#fresh-reader subagent writes its list from the diff and commit message, so what
+the diff fails to explain can show up as a question.
+
+A trial in 2026-12 settled how to run the subagent. Subagents read two commits
+that the user had already reviewed, and were scored on how many of the user's 15
+findings they raised, averaged over at least two runs per setting:
+
+- **Wording of the request:** this mattered most. Asked for whatever confused
+  it, Opus 5.6 at `xhigh` effort raised about 5. Asked to weigh each comment,
+  name, and message in turn, it raised 11. The second wording was written after
+  seeing what the first one missed on these commits, so expect somewhat less on
+  new ones.
+- **Asking about the code too:** the final wording also weighs each function,
+  type, and block. In one commit, the user had found a function's index matching
+  hard to follow, and settled on counting straight into a map. With the final
+  wording, 2 of 3 subagents asked why the function didn't do that; with the
+  second, none of 4 did. The final wording raised as many of the other findings
+  as the second.
+- **Model and effort:** with the second wording, Sonnet 5.6 raised 9 at `xhigh`
+  effort and 7 or 8 at `high`. A read on Opus takes under half a percent of the
+  plan's 5-hour usage window, so Sonnet saves too little to be worth the misses.
+  Sessions here run on Opus by default, so the rule names no model.
+- **The same subagent for rewritten passages:** given a revised commit, Opus
+  subagents resumed from their earlier read did about as well as new ones, in 46
+  seconds rather than 70 and at roughly three quarters of the cost. They reread
+  the whole commit, so sending only the rewritten passages should save more. The
+  saving depends on a subagent's prompt cache, which lasts five minutes: long
+  enough for Claude's own fixes, but not for most gaps between the user's review
+  rounds.
+
 ## Before `git land` (CLAUDE.md #land-go-ahead)
 
 The failure this rule exists to prevent, concretely: the user approved landing

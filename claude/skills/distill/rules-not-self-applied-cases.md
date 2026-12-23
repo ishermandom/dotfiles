@@ -44,7 +44,9 @@ worth tracking whether it holds up.
   docstring and type rules; 2026-07-28, where inline self-review passed code
   that a cold pass caught and reproduced). Set aside because it improves
   detection after the fact rather than preventing the miss, and because review
-  sizing was separately dropped as not rule-worthy.
+  sizing was separately dropped as not rule-worthy. CLAUDE.md #fresh-reader does
+  require a cold read, but for a different gap: unclear wording that the author
+  can't see, rather than loaded rules dropped while writing.
 
 ## Cases
 

@@ -333,6 +333,43 @@ context, reviewing inline can beat fanning out cold `/code-review` subagents —
 but inline review leans on passive recall, so cover every angle deliberately,
 conventions and altitude most of all, since those are what otherwise slip past.
 
+**Before presenting a diff for the user's review, have a fresh subagent list a
+newcomer's questions about it** {#fresh-reader}: this read is part of Claude's
+own checking, so launch the subagent without asking the user first. The read
+catches what an inline review can't, since terms look defined and code looks
+clear to the session that wrote them.
+
+- **What to give it**: only the diff and its commit message, drafting the
+  message first if there is none. Leave out the session's context and
+  conclusions, and never use a fork, which inherits both. When several commits
+  go to review together, one subagent reads them all.
+- **What to ask for**: have the subagent go through the diff in order and weigh
+  each addition on its own, since a subagent asked only for whatever confuses it
+  passes over most of the unclear wording and structure. Each addition that
+  falls short gets quoted, with the question it raises, and anything that looks
+  like a bug or a false claim goes at the end of the list.
+  - **Wording**: is the meaning of each comment, name, sentence of
+    documentation, and log or error message clear on one reading, without
+    knowing the rest of the project? Ask the same of each sentence of the commit
+    message.
+  - **Code**: is each function, type, and block easy to follow on one reading,
+    and does its structure look like the direct way to do the job?
+- **Ask for questions, not rewrites**: a subagent asked for rewrites polishes a
+  coined term instead of questioning it. Once its list is written, the subagent
+  may check its suspicions against the code or data, saying how it checked each
+  one.
+- **What to do with the questions**: settle each one before presenting the diff,
+  by improving the diff or by deciding that no change is needed, and leave for
+  the user only those that need the user's decision.
+- **After rewriting a passage in response**: send the new wording, and only
+  that, back to the same subagent with `SendMessage`. While its cache is warm, a
+  second read there is faster and cheaper than one by a new subagent. A
+  touched-up phrase needs no second read. Start a new subagent for the next
+  diff.
+- **When to skip it**: for `scratch/` code, and for a diff too small or
+  mechanical to raise questions, such as a formatting pass, moved code, or a
+  one-line fix.
+
 ## Exploratory mode {#exploratory-mode}
 
 **When work is exploratory** — a spike, a feasibility probe, a design sketch —
