@@ -448,6 +448,12 @@ Every session, without being asked:
   and why, not just what it does. This applies everywhere — docstrings, inline
   comments, and user-facing documentation alike. Implementation details can
   supplement conceptual framing, but never substitute for it.
+  - **In a comment or docstring, leave the nuances to the code**: convey the
+    conceptual direction rather than listing every case and exception. For
+    example, "Drops words too obscure for a puzzle" needs no list of the cutoffs
+    and exceptions that decide which words are too obscure. Keep a detail only
+    when a caller or maintainer would go wrong without it, or when the code
+    can't show it, such as a measured cost.
 - **Lead with goals**: Open with what something is trying to achieve.
   Constraints and tradeoffs are secondary.
 - **Tone**: Matter-of-fact and gentle, not lawyerly or heavy-handed. Avoid
