@@ -29,11 +29,11 @@ Reference notes for this checkout sit beside this file's real location, in
     524,288 costs roughly 250 MB more than the 263,168 default — estimated
     2026-10-15 from `zprint` zone sizes on this M4 MacBook Air.
 
-- [ ] **[maybe] Lower `symbol_level` to 0** — `src/out/Default/args.gn` sets
-      level 1 so that printed stack traces can be looked up for file, line, and
-      inlined frames. The omnibox investigation never needed that: log lines
-      carry their own file and line at any level, and narrowing by feature found
-      the cause. Level 0 builds and links faster, by an unmeasured amount.
+- [ ] **[maybe] Raise `symbol_level` back to 1** — `src/out/Default/args.gn`
+      sets level 0, which builds and links faster. Go back to level 1 if an
+      investigation needs file, line, and inlined functions for a printed stack
+      trace, or breakpoints set by source line.
   - Note: the change recompiles everything, about 5 hours on this machine
-    (`building.md`), so pair it with a rebuild that would be long anyway, such
-    as after a large sync. Update the level's comment in `args.gn` to match.
+    (`building.md`). When only one target needs the detail, `building.md` shows
+    how to raise that target alone. Update the level's comment in `args.gn` to
+    match.

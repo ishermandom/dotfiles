@@ -9,11 +9,10 @@ is_debug = false
 # turn this off by default, so it must be set explicitly.
 is_component_build = true
 
-# Minimal symbols: source file and line, including for inlined functions, at
-# every stack frame and breakpoint, but no variable values. Level 0 builds and
-# links faster and still names functions, but loses file, line, and inlined
-# frames; level 2 adds variable values at a much larger build cost.
-symbol_level = 1
+# No debug symbols: the fastest builds and links. Stack traces still name
+# functions, but can't be looked up for file, line, or inlined functions. Level
+# 1 adds those; level 2 also adds variable values, at a much larger build cost.
+symbol_level = 0
 
 # Apple's linker (ld-prime) instead of LLVM's LLD: faster links, supported for
 # native arm64 builds like this one.

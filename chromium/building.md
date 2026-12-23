@@ -32,8 +32,9 @@ and only linked into `src/`, so deleting `src/` doesn't lose them.
 
   `autoninja` keeps the Mac awake while it runs.
 
-- **Full-build cost**: the first full build, finished 2026-10-16, took 5 hours
-  16 minutes and left `src/out/Default` at 12 GiB.
+- **Full-build cost**: the first full build, finished 2026-10-16 at
+  `symbol_level` 1, took 5 hours 16 minutes and left `src/out/Default` at 12
+  GiB.
 - **Changing `is_debug` or `symbol_level`** recompiles everything, at roughly
   the full-build cost above.
 - **Variable values for one target**: at `symbol_level` 1 or below, the build
