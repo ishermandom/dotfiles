@@ -268,6 +268,9 @@ doc or config.
   weigh how much of the work the answer could throw away. Building is sometimes
   the cheapest way to answer the question, and sometimes it is effort the answer
   discards.
+- **Before launching Chrome or Chromium outside Playwright**: pass
+  `--use-mock-keychain`. Without it, the browser saves an encryption key in the
+  account's default keychain, which triggers a warning at every login.
 
 ## Following rules
 
