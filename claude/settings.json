@@ -1,5 +1,6 @@
 {
   "agentPushNotifEnabled": true,
+  "autoCompactWindow": 600000,
   "cleanupPeriodDays": 365,
   "disableClaudeAiConnectors": true,
   "disableWorkflows": true,

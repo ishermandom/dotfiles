@@ -439,6 +439,24 @@ The measurement machinery (session log, SessionEnd token counting, per-type
 baselines) is wrap-session-scoped and lives in `skills/wrap-session/notes.md`.
 Operative guidance on session hygiene and token spend lives in CLAUDE.md.
 
+### Auto-compact window
+
+`autoCompactWindow` is 600,000 tokens, up from Claude Code's default of 400,000.
+Compaction runs about 33,000 tokens before the window fills. Sessions here
+routinely hold more than 200,000 tokens, so the default often compacts in the
+middle of a task. Replaying 173 sessions from October to December 2026 at each
+size gave these estimates:
+
+| Window            | Compactions mid-task | Tokens used |
+| ----------------- | -------------------- | ----------- |
+| 400,000 (default) | 165                  | baseline    |
+| 600,000           | 86                   | +24%        |
+| 1,000,000         | 35                   | +69%        |
+
+The subscription is flat-rate, and ordinary sessions stay well below its usage
+limits even at 600,000. At 1,000,000, the heaviest days could reach them. If
+Claude's work gets worse late in long sessions, try 500,000.
+
 ### Turned-off features
 
 `settings.json` turns off features that load tools or skill descriptions into
