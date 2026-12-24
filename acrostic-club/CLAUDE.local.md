@@ -115,9 +115,7 @@ In this fork, a lane lands when upstream merges its pull request, not through
   commit should show a leading `-`, meaning `upstream/main` holds the same
   change; stop and report any commit marked `+`. Compare changes rather than
   hashes: GitHub's rebase merge gives each commit a new hash, so an ancestry
-  check reports a merged branch as unmerged. For the same reason, delete the
-  local branch at cleanup with `git branch -D`, since `git branch -d` refuses a
-  branch that git sees as unmerged.
+  check reports a merged branch as unmerged.
 - **Then confirm the pushed branch is gone**: run
   `git ls-remote --heads origin <pushed name>`, which should print nothing,
   since the branch is deleted automatically before teardown. If the branch still
@@ -127,6 +125,17 @@ In this fork, a lane lands when upstream merges its pull request, not through
 - **Skip the tracker commit**: `tasks.md` reaches `main` only through a pull
   request. If the lane's task still appears in `upstream/main`'s `tasks.md`,
   report it to the user instead.
+- **Before removing the worktree, validate that upstream holds identical
+  changes**: run both checks right before the removal, even if they passed
+  earlier. If either fails, stop and report it to the user.
+  - `git cherry -v upstream/main <branch>` shows a leading `-` on every commit.
+  - `git status --short` prints nothing, apart from #submodule-clones.
+- **Only once both checks pass, remove the worktree**: call `ExitWorktree` with
+  `action: "remove"` and `discard_changes: true`, which permanently deletes the
+  worktree and its local branch. The tool requires `discard_changes` even for
+  merged commits, since their hashes differ from upstream's. If the branch
+  survives, give the user `git branch -D <branch>` to run, since the permission
+  rules deny it to Claude.
 - **After cleaning up the worktree, sync `main`** (#sync-main): invoking the
   skill counts as the user asking for the sync.
 
@@ -179,12 +188,13 @@ user's lines carry `git config user.email` as their author.
     submodules/Quotes-500K/
   ```
 
-- **When removing a worktree reports uncommitted changes inside `submodules/`**,
-  as `ExitWorktree` does: the changes are the data clones from the step above.
-  Run the command below from the worktree; it compares the clones with the main
-  checkout's copies, skipping the files that only the main checkout holds. When
-  it prints nothing, discard the clones without asking the user. When it prints
-  a difference, ask the user first: the branch may have changed the data.
+- **When removing a worktree reports uncommitted changes inside `submodules/`**
+  {#submodule-clones}, as `ExitWorktree` does: the changes are the data clones
+  from the step above. Run the command below from the worktree; it compares the
+  clones with the main checkout's copies, skipping the files that only the main
+  checkout holds. When it prints nothing, discard the clones without asking the
+  user. When it prints a difference, ask the user first: the branch may have
+  changed the data.
 
   ```bash
   diff -rq submodules /Users/Shared/code/acrostic-club/submodules \
