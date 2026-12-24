@@ -265,6 +265,10 @@ home, no drift.
   (`.claude/settings.json`, `.claude/hooks/`) is for things tied to one repo — a
   project-specific toolchain, permissions, or environment variable. When in
   doubt, ask: would this rule apply in a different project? If yes, it's global.
+- **Before adding, changing, or removing a setting**: search `docs/design.md`
+  for the setting's key, in case the reasons behind the current value are
+  recorded there. Record the reasons for a new choice there too, naming the key,
+  since JSON can't hold a comment.
 - **Keep `settings.json` lists alphabetized**: when adding or editing entries in
   a list (`permissions.allow`, `permissions.deny`, the `hooks` arrays), keep it
   in ASCII sort order.

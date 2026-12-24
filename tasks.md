@@ -911,6 +911,18 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     necessity check turns on whether markdown.md's "Record decisions, not
     operative details" already covers the case.
 
+- [ ] **[maybe] Add the `skill-creator` plugin** — Anthropic's skill for
+      drafting a skill, comparing test prompts run with and without it, and
+      tuning its description. Add `skill-creator@claude-plugins-official` to
+      `enabledPlugins` if writing or tuning skills calls for more structure.
+  - Rationale: queued 2026-12-23, when `syncClaudeAiSkills` was turned off in
+    `claude/settings.json` to shrink each session's starting context. That
+    setting drops the copy synced from claude.ai, which had never been used. The
+    plugin costs about 110 tokens per session.
+  - Note: as of 2026-12-23, the plugin is older than the synced copy, which
+    stores tests in the layout `claude plugin eval` reads. To get the newer
+    version, turn syncing back on and copy it out of `~/.claude/skills/synced/`.
+
 ---
 
 ## Recurring maintenance

@@ -439,6 +439,43 @@ The measurement machinery (session log, SessionEnd token counting, per-type
 baselines) is wrap-session-scoped and lives in `skills/wrap-session/notes.md`.
 Operative guidance on session hygiene and token spend lives in CLAUDE.md.
 
+### Turned-off features
+
+`settings.json` turns off features that load tools or skill descriptions into
+every session but are rarely or never used. Cached tokens are cheap to re-send,
+but they still fill the context window and bring compaction closer. Together,
+these settings cut a fresh session's starting context from about 55,700 tokens
+to 37,900 (measured 2026-12-23 on Claude Code 2.1.357). To bring a feature back,
+change its setting and start a new session.
+
+- **Artifacts** (`enableArtifact`, about 7,800 tokens): publishing pages to
+  claude.ai. A local HTML file does the same job for the user alone, and
+  `SendUserFile` gets it to a phone. The environment variable
+  `CLAUDE_CODE_DISABLE_ARTIFACT` also turns artifacts off, and differs in
+  letting a single session turn them back on. The setting won because it is the
+  plainer of the two, and editing `settings.json` is easy enough.
+- **claude.ai connectors** (`disableClaudeAiConnectors`, about 3,000 tokens):
+  Google Drive and Claude Docs. A file downloaded from Drive works just as well
+  for occasional use. To keep only one connector, remove this setting and block
+  the other in `deniedMcpServers`.
+- **Skills synced from claude.ai** (`syncClaudeAiSkills`, about 3,800 tokens):
+  Anthropic's skills for Office files, PDFs, browsers, phone widgets, and more.
+  Claude already works with PDFs and spreadsheets without them. `skillOverrides`
+  could hide all but a chosen few, but every skill claude.ai adds later would
+  then load until it is hidden too.
+- **Workflows** (`disableWorkflows`, about 2,100 tokens): the `Workflow` tool,
+  along with `/deep-research` and the `ultracode` keyword. Asking for several
+  agents in plain words covers most of the same ground. Denying only the
+  `Workflow` tool saves as much, but leaves `/deep-research` listed and unable
+  to run properly.
+- **`ScheduleWakeup`** (in `permissions.deny`, about 1,600 tokens): the tool
+  behind `/loop` without an interval. `/loop 5m` still works, through
+  `CronCreate`, which loads only when needed.
+
+Two more candidates stay on, because `/code-review` depends on them: the bundled
+skills, which `disableBundledSkills` would remove, and the `ReportFindings` tool
+(about 900 tokens), which lists a review's findings.
+
 ### Exploratory mode
 
 Production rigor is the default; exploratory mode relaxes style, review, and
