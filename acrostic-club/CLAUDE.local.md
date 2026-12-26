@@ -84,8 +84,7 @@ The user opens every pull request (PR) from their main account, so never run
 
    Write each paragraph of the description on a single line rather than wrapping
    at 80 columns: GitHub shows every newline in a pull request description as a
-   line break, unlike in a Markdown file. Note that Prettier does not run in
-   this repo.
+   line break, unlike in a Markdown file.
 
    End the description at its `🤖 Generated with [Claude Code]` line, leaving
    out the session link that Claude Code's attribution reminder places after
@@ -166,12 +165,16 @@ user's lines carry `git config user.email` as their author.
 - **Leave upstream's code outside the change as it is**: don't reformat or tidy
   it in passing. `tasks.md` queues the codebase-wide tidy-ups. The user's own
   code may be improved in passing.
-- **Before committing, run the repo's two formatters; run them freely while
-  working too**: `~/.claude/scripts/quiet-rustfmt.sh`, run from the repository
-  root, formats the code, and `~/.claude/hooks/reflow_prose.py`, given the
-  edited files' paths, fills comment prose to `rustfmt.toml`'s 100 columns.
-  Neither runs on its own here: the end-of-turn formatter and the reflow hook
-  both skip this fork as someone else's project.
+- **Before committing, run the repo's formatters from the repository root; run
+  them freely while working too**. None runs on its own here: the end-of-turn
+  formatter and the edit hooks skip this fork as someone else's project.
+  - Rust code: `~/.claude/scripts/quiet-rustfmt.sh`.
+  - Comment prose: `~/.claude/hooks/reflow_prose.py`, given the edited files'
+    paths, fills it to `rustfmt.toml`'s 100 columns.
+  - JavaScript, CSS, HTML, and Markdown: `~/.claude/scripts/quiet-prettier.sh`,
+    given the edited files' paths, since without paths it skips CSS and HTML.
+    Skip this step on a branch that lacks `.prettierrc.toml`: the script would
+    apply the user's global settings instead of the repository's.
 
 ## Building and testing
 
